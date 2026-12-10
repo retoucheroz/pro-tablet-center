@@ -132,7 +132,7 @@ Reports are very welcome: please open a [device report](../../issues/new?templat
 ## Install
 
 1. Install the [official Wacom driver](https://www.wacom.com/support/product-support/drivers) (6.4.x) if you do not have it.
-2. Download `Pro-Tablet-Center-<version>.zip` from [Releases](../../releases/latest), unzip it and move the app to **Applications**.
+2. Download **`Pro-Tablet-Center-<version>.dmg`** from [Releases](../../releases/latest), open it and drag the app onto **Applications**. A `.zip` with the same app is there too.
 3. The build is **not notarized** by Apple. The first time, right-click the app and choose **Open**, then **Open** again.
    On macOS 15 and later, go to **System Settings › Privacy & Security** and click **Open Anyway**.
 4. Grant the permissions it asks for:
@@ -241,6 +241,6 @@ Testing on a tablet other than the PTK-670 is the most useful contribution right
 
 **Desteklenen cihazlar:** Intuos Pro 2025 (PTK-470/670/870), Intuos Pro 2017 (PTH-460/660/860), Intuos (CTL-4100/6100), One by Wacom (CTL-472/672), Cintiq 16/22, Cintiq Pro 16/22, Movink 13 ve Wacom One 13 için 3D model ve tuş düzeni var. Kalemler: Pro Pen 3, Pro Pen 2, Pro Pen slim, Pro Pen 3D, Pen 4K, Art Pen ve Airbrush. Uçtan uca yalnız **Intuos Pro M (PTK-670) + Pro Pen 3** ile test edildi. Diğer modellerden gelecek geri bildirim çok değerli.
 
-**Kurulum:** [Releases](../../releases/latest) sayfasından zip dosyasını indirip uygulamayı Uygulamalar klasörüne taşıyın. Uygulama Apple noter onaylı olmadığı için ilk açılışta sağ tıklayıp **Aç**'ı seçin. macOS 15 ve sonrasında **Sistem Ayarları › Gizlilik ve Güvenlik › Yine de Aç** adımını izleyin. Ardından Erişilebilirlik ve Otomasyon izinlerini verin. Kaynaktan derlemek için `./build-app.sh` yeterlidir.
+**Kurulum:** [Releases](../../releases/latest) sayfasından `.dmg` dosyasını indirin, açın ve uygulamayı Uygulamalar klasörüne sürükleyin. Uygulama Apple noter onaylı olmadığı için ilk açılışta sağ tıklayıp **Aç**'ı seçin. macOS 15 ve sonrasında **Sistem Ayarları › Gizlilik ve Güvenlik › Yine de Aç** adımını izleyin. Ardından Erişilebilirlik ve Otomasyon izinlerini verin. Kaynaktan derlemek için `./build-app.sh` yeterlidir.
 
 Hata ve cihaz bildirimlerini [Issues](../../issues) sayfasından Türkçe de yazabilirsiniz.
