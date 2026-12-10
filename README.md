@@ -5,7 +5,7 @@
 # Pro Tablet Center
 
 **A free, open-source macOS companion for Wacom® pen tablets.**
-Per-app pressure curves, stroke stabilization (StreamLine-style), radial menus,
+Per-app pressure curves, stroke stabilization (StreamLine-style), tilt actions, radial menus,
 ExpressKey layers and macros, aspect-correct mapping and MIDI/OSC output, all in an interactive 3D view of your tablet.
 
 [Download](../../releases/latest) · [Features](#features) · [Supported devices](#supported-devices) · [Build](#build-from-source) · [Türkçe](#türkçe)
@@ -31,8 +31,10 @@ Pro Tablet Center adds those on top of the driver without replacing it.
 | Overview | Pen and keys |
 |---|---|
 | ![Overview: 3D tablet and feature cards](docs/images/overview.jpg) | ![Pen and keys: 3D tablet with settings panel](docs/images/pen-keys.jpg) |
-| **Stroke stabilization** | **Aspect-correct mapping** |
-| ![Stabilization methods](docs/images/stabilization.jpg) | ![Mapping across two displays](docs/images/mapping.jpg) |
+| **Live 3D pen and tilt actions** | **Stroke stabilization** |
+| ![Live 3D pen showing tilt, with tilt actions](docs/images/live-pen-tilt.jpg) | ![Stabilization methods](docs/images/stabilization.jpg) |
+| **Aspect-correct mapping** | |
+| ![Mapping across two displays](docs/images/mapping.jpg) | |
 
 <details><summary>MIDI / OSC output</summary>
 
@@ -43,32 +45,70 @@ A 1280×720 MP4 of the 3D clip is in [`docs/media/showcase.mp4`](docs/media/show
 
 ## Features
 
-**Pen**
-- **Per-app pressure curves:** a Bézier curve with input threshold, full-pressure point and output range. The profile switches automatically with the front app.
-- **Stroke stabilization in any app:** StreamLine (time-based), Stabilizer (speed-adaptive), Motion filter, Lazy-string and a 1€ speed-adaptive filter, plus pressure smoothing. Works in Photoshop, Capture One, browsers and everything else.
-- **Air scroll and brush size with the side button:** hold a pen button and move to scroll, or drag to resize the brush in Photoshop.
-- **Live 3D pen:** shows tilt and pressure as you work, with a test area that draws pressure as width and tilt as color.
+### Not in the Wacom driver
 
-**ExpressKeys, rings and dials**
-- **Rules per app and per layer:** each key can have a different action for press, double-press and long-press. Three layers per profile. Dial acceleration.
-- **Actions:** shortcuts, Unicode text, macros, Shortcuts.app shortcuts, radial menus and app commands. Keys you do not override keep their Wacom assignment.
-- **Wacom's own settings:** write ExpressKey/dial assignments, tip feel, button functions and orientation to the driver's preferences, with an automatic backup first and a read-back check afterward.
+**Pen and strokes**
+- **Per-app pressure curves:** a Bézier curve with input threshold, full-pressure point and output range. The profile switches automatically with the front app.
+- **Stroke stabilization in any app:** five methods (StreamLine, Stabilizer, Motion filter, Pulled string, speed-adaptive 1€), each with a strength setting, plus pressure smoothing that leaves no tail when the pen lifts. It works in Photoshop, Capture One, browsers and everything else. You get a warning in apps that already smooth strokes (Photoshop, Krita, Clip Studio, Illustrator). The method and strength can also be switched from the radial menu.
+- **Tilt actions:** tilt the pen firmly left, right, forward or back and hold it briefly to run any action: a shortcut, a macro, the next tool, undo and so on. You set the angle threshold and hold time, and choose whether it works only while hovering.
+- **Tilt shading:** laying the pen down raises the output pressure, like shading with the side of a pencil, in apps that ignore tilt.
+- **Live 3D pen:** a 3D pen moves over a model of your tablet in real time, showing position, tilt (X/Y and angle) and pressure.
+- **Live pressure check:** shows raw pressure, curve output and the pressure the drawing app actually receives, side by side.
+- **Test area:** draws pressure as width and tilt as color. With a stabilizer on, it shows your hand's path next to the smoothed path the app receives.
+
+**Keys and dials**
+- **Three actions per key:** tap, double-tap and press-and-hold, set per app and per layer. There are 3 layers per profile.
+- **Hold-while-pressed modifiers:** keep ⌥ (sample), Space (hand tool) or ⌃⌥ (brush size and hardness) held for as long as an ExpressKey is down. The Wacom driver sends a single keystroke.
+- **Dial acceleration:** turning faster multiplies the steps.
+- **Tool cycle on a dial:** each dial click selects the next tool in the front app and shows the tool name next to the cursor. Ready-made lists for Photoshop, Illustrator, Krita and Clip Studio.
+- **Macros:** shortcuts, Unicode text (layout-independent), waits, app commands and Shortcuts.app steps.
+- **System actions:** open an app or URL, media keys, mouse clicks and scrolling, screenshots, screen lock, Spotlight, Mission Control, AppleScript, sticky modifiers (adds ⇧⌃⌥⌘ to pen events) and pen/mouse mode.
+- **Palm protection:** ExpressKey and dial presses are ignored while the pen touches the tablet. A "pen only" switch locks all keys at once.
+- **On-screen key map** (`⌃⌥⌘H`): a small panel shows what every key does in the front app and lights up the key you press. It can be pinned.
+
+**For retouchers**
+- **Air scroll:** hold a side button and move the pen above the tablet to scroll. The cursor stays put. Wacom's scroll needs the tip on the surface.
+- **Brush size with the side button:** hold the button and drag. In Photoshop, horizontal movement changes size and vertical changes hardness. A press without a drag still clicks.
+- **Dodge & burn:** a dial changes flow or opacity in 5% steps and shows the value at the cursor. Includes a ready-made Dodge & Burn radial menu.
+- **Photoshop bridge (optional):** a UXP panel (`PhotoshopPlugin/`) reports the active tool's real opacity and flow and the current layer, so dial steps start from the real value.
 
 **Radial menu**
-- Up to 8 slices at the pen tip, with submenus and macros. It never takes focus from the app you are working in.
-- Templates for Photoshop, Dodge & Burn and stabilizer presets.
+- Up to 8 slices that open at the pen tip without taking focus from your app. Slices can hold submenus, macros, app commands and MIDI/OSC actions.
+- Templates: General, Stabilizer, Photoshop and Dodge & Burn.
 
 **Mapping**
-- Map to all displays, one display, the **active window** or a **dragged region**, or use a precision mode (one third of the screen).
-- **Keep aspect ratio:** crops the tablet area so a circle stays a circle, even on a 34" ultrawide.
+- **Window lock** (`⌃⌥⌘W`): the tablet covers only the front window.
+- **Region** (`⌃⌥⌘B`): drag a rectangle on screen and the whole tablet maps to it.
+- **Precision zoom** (`⌃⌥⌘F`): one third of the screen around the cursor fills the tablet. Press again to return.
+- **Cycle** (`⌃⌥⌘M`): all displays → each display → front window.
+- **Back to Wacom's area:** restores the mapping you had before the app changed it.
+- **Monitor-lock fix:** when Wacom Center locks mapping to a single monitor, other choices stop applying. Pro Tablet Center clears that lock for you.
 
-**More**
-- **MIDI / OSC output:** a virtual MIDI source named "Pro Tablet Center" and OSC over UDP for pressure, tilt and position. Use the pen as a controller in Ableton, Logic, Max or TouchDesigner.
-- **Usage statistics:** pen time, strokes and the keys you press most, kept only on your Mac.
-- **Driver helper:** detects your tablet, picks the right driver from Wacom's own update feed and verifies Wacom's signature before installing.
-- **Backups:** the same format as Wacom Center, with restore, rename, import and reset.
-- **Photoshop bridge (optional):** a UXP panel (`PhotoshopPlugin/`) that lets dials set opacity and flow to exact values.
-- **English and Turkish UI.**
+**Creative tools and tracking**
+- **MIDI / OSC output:** a virtual MIDI source named "Pro Tablet Center" and OSC over UDP for pressure, tilt and position, plus a note on pen touch. Use the pen as a controller in Ableton, Logic, Max or TouchDesigner.
+- **Motion recording:** records a stroke with its pressure and tilt, then replays it from a key. Playback scales to the current window, display or desktop, and stops as soon as the real pen moves.
+- **Usage statistics:** pen time, strokes and stroke length per app, a 14-day chart, and your most-used keys and actions. Stored only on your Mac.
+
+**Reliability and maintenance**
+- **Pressure watchdog:** detects when the pen touches the surface but no pressure arrives (common after sleep) and restarts the driver automatically.
+- **Connection guard:** warns when the driver loses the tablet and restarts it with one click.
+- **Automatic backups:** taken whenever Wacom settings, the driver or macOS change. The last 10 are kept, together with the app's own settings.
+- **Works without Wacom Center:** profiles, every setting and backups only need the driver.
+- **USB and Bluetooth in sync:** settings are written to both connection records of the same tablet.
+- **Driver check and diagnostics:** an 8-point driver check, and a diagnostics zip with settings, the device registry and the last hour of Wacom logs.
+- **Left-handed cursor:** the system arrow is mirrored to point right.
+- **Interactive 3D device view:** the connected tablet and pen are detected automatically (16 tablets and displays, 9 pens). Click a key, ring or dial on the model to zoom in and edit it.
+
+### Better than in Wacom Center
+- **Keep proportions on by default:** the tablet area is cropped to the target's shape, so circles stay round, also for window and region mapping. Wacom stretches the tablet across all displays.
+- **Mapping page:** draws your monitors at real size and position and links the screen area to the tablet area. You draw a custom tablet area right on the tablet picture.
+- **Display toggle with the front window:** Wacom cycles only through monitors. Here the front window can be part of the cycle, and you choose the targets and their order.
+- **Faster changes:** most key, dial, pen-button and tablet settings take effect in about 0.2 s without restarting the driver. Edits to Wacom's preference file are batched into one write, preceded by a backup and verified afterward.
+- **App profiles without Wacom Center:** add and remove profiles directly. Removing one restores the preference file exactly as it was.
+- **Backups:** the same format and location as Wacom Center, plus rename, import, move to Trash, automatic backups before restore and reset, and "import from Wacom Center".
+- **Driver installer:** picks the newest driver for your tablet and macOS from Wacom's own update feed. Before installing, it verifies the file, Wacom's signature and Apple notarization. It detects the tablet even before a driver is installed.
+- **Device names:** rename the tablet and pen; the name is written to both the USB and the Bluetooth record.
+- **Pen-friendly UI:** wide scroll handles for pen use, advanced settings in a side panel, and an English/Turkish switch.
 
 ## Supported devices
 
@@ -159,14 +199,44 @@ Testing on a tablet other than the PTK-670 is the most useful contribution right
 
 **Pro Tablet Center**, Wacom kalem tabletleri için ücretsiz ve açık kaynak bir macOS yardımcı uygulamasıdır. Resmî Wacom sürücüsünün **yanında** çalışır, onun yerini almaz. Wacom ile bağlantısı yoktur. "Wacom" ve model adları yalnızca hangi donanımla çalıştığını belirtmek için kullanılır.
 
-**Neler yapar:**
-- Uygulamaya özel basınç eğrisi
-- Her uygulamada çizgi sabitleme (StreamLine, Sabitleme, Hareket filtresi, İp çekme, 1€) ve basınç yumuşatma
-- Kalem ucunda açılan radyal menü
-- ExpressKey ve kadranlar için uygulama ve katman bazlı kurallar: kısa basış, çift basış, basılı tutma ve makro
-- Oranı koruyan ekran eşleme: aktif pencere, seçilen bölge ve hassas mod
-- MIDI/OSC çıkışı ve kullanım istatistikleri
-- Sürücü kurulum yardımcısı, yedekleme ve geri yükleme
+**Wacom sürücüsünde olmayanlar:**
+- **Kalem:**
+  - uygulamaya özel basınç eğrisi
+  - her uygulamada çizgi sabitleme (5 yöntem) ve basınç yumuşatma
+  - **eğim eylemleri:** kalemi bir yöne eğip tutunca kısayol ya da makro çalışır
+  - eğimle gölgeleme
+  - canlı 3D kalem ve basınç ölçümü
+- **Tuşlar:**
+  - kısa, çift ve uzun basış; 3 katman
+  - basılıyken ⌥, Boşluk ya da ⌃⌥ tutma
+  - kadran ivmesi ve kadranla araç değiştirme
+  - makro ve sistem eylemleri
+  - avuç içi koruması
+  - ekranda tuş haritası (`⌃⌥⌘H`)
+- **Retouch:** havada kaydırma, yan düğmeyle fırça boyutu ve sertliği, kadranla %5 adımlı dodge & burn, Photoshop köprüsü
+- **Eşleme ve menü:**
+  - kalem ucunda radyal menü
+  - pencereye kilitleme, bölge seçme, hassas yakınlaştırma
+  - Wacom'un monitör kilidini çözme
+- **Diğer:**
+  - MIDI/OSC çıkışı
+  - hareket kaydı ve oynatma
+  - kullanım istatistikleri
+  - basınç bekçisi (uykudan sonra sürücüyü kendiliğinden yeniden başlatır)
+  - bağlantı koruması
+  - otomatik yedek
+  - Wacom Center olmadan çalışma
+  - USB ve Bluetooth kayıtlarını eşitleme
+  - solak imleci
+
+**Wacom Center'dakinden daha iyi olanlar:**
+- oranı koruyan eşleme (varsayılan açık)
+- gerçek ölçülü monitör çizimi
+- öndeki pencereyi de içeren ekran değiştirme
+- yaklaşık 0,2 saniyede uygulanan ayarlar
+- Wacom Center'sız profil yönetimi
+- gelişmiş yedekleme
+- imzası doğrulanan sürücü kurulumu
 - Türkçe ve İngilizce arayüz
 
 **Desteklenen cihazlar:** Intuos Pro 2025 (PTK-470/670/870), Intuos Pro 2017 (PTH-460/660/860), Intuos (CTL-4100/6100), One by Wacom (CTL-472/672), Cintiq 16/22, Cintiq Pro 16/22, Movink 13 ve Wacom One 13 için 3D model ve tuş düzeni var. Kalemler: Pro Pen 3, Pro Pen 2, Pro Pen slim, Pro Pen 3D, Pen 4K, Art Pen ve Airbrush. Uçtan uca yalnız **Intuos Pro M (PTK-670) + Pro Pen 3** ile test edildi. Diğer modellerden gelecek geri bildirim çok değerli.
