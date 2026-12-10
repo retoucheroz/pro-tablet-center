@@ -1,0 +1,35 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: tablet
+    attributes:
+      label: Tablet and pen
+      placeholder: e.g. Intuos Pro M (PTK-670), Pro Pen 3
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: "App 0.1.0 · Wacom driver 6.4.15-2 · macOS 15.7"
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: App you were drawing in (if relevant)
+      placeholder: e.g. Photoshop 2026
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or diagnostics
+      description: Settings › General › "Create Diagnostics Package…" makes a zip you can attach. Check it for anything private first.

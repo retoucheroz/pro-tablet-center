@@ -1,0 +1,130 @@
+{
+ "airbrush": [
+  "Pen_Upper",
+  "Pen_Wheel",
+  "Pen_Eraser",
+  "Pen_Tip",
+  "Pen_Body"
+ ],
+ "artpen": [
+  "Pen_Lower",
+  "Pen_Upper",
+  "Pen_Eraser",
+  "Pen_Tip",
+  "Pen_Body"
+ ],
+ "ctl4100": [
+  "Key_1",
+  "Key_2",
+  "Key_3",
+  "Key_4"
+ ],
+ "ctl472": [],
+ "ctl6100": [
+  "Key_1",
+  "Key_2",
+  "Key_3",
+  "Key_4"
+ ],
+ "ctl672": [],
+ "dtc133": [],
+ "dth135": [],
+ "dth167": [],
+ "dth227": [],
+ "dtk1660": [],
+ "dtk2260": [],
+ "lp190": [
+  "Pen_Upper",
+  "Pen_Tip",
+  "Pen_Body"
+ ],
+ "onepen": [
+  "Pen_Lower",
+  "Pen_Upper",
+  "Pen_Tip",
+  "Pen_Body"
+ ],
+ "pen4k": [
+  "Pen_Lower",
+  "Pen_Upper",
+  "Pen_Tip",
+  "Pen_Body"
+ ],
+ "propen2": [
+  "Pen_Lower",
+  "Pen_Upper",
+  "Pen_Eraser",
+  "Pen_Tip",
+  "Pen_Body"
+ ],
+ "propen3d": [
+  "Pen_Lower",
+  "Pen_Upper",
+  "Pen_Third",
+  "Pen_Tip",
+  "Pen_Body"
+ ],
+ "propenslim": [
+  "Pen_Lower",
+  "Pen_Upper",
+  "Pen_Eraser",
+  "Pen_Tip",
+  "Pen_Body"
+ ],
+ "pth460": [
+  "Key_1",
+  "Key_2",
+  "Key_3",
+  "Key_4",
+  "Key_5",
+  "Key_6",
+  "TouchRing",
+  "TouchRing_Center"
+ ],
+ "pth660": [
+  "Key_1",
+  "Key_2",
+  "Key_3",
+  "Key_4",
+  "Key_5",
+  "Key_6",
+  "Key_7",
+  "Key_8",
+  "TouchRing",
+  "TouchRing_Center"
+ ],
+ "pth860": [
+  "Key_1",
+  "Key_2",
+  "Key_3",
+  "Key_4",
+  "Key_5",
+  "Key_6",
+  "Key_7",
+  "Key_8",
+  "TouchRing",
+  "TouchRing_Center"
+ ],
+ "ptk470": [
+  "LeftRing_Top",
+  "LeftRing_Right",
+  "LeftRing_Bottom",
+  "LeftRing_Left",
+  "LeftRing_Center",
+  "LeftDial"
+ ],
+ "ptk870": [
+  "LeftRing_Top",
+  "LeftRing_Right",
+  "LeftRing_Bottom",
+  "LeftRing_Left",
+  "LeftRing_Center",
+  "RightRing_Top",
+  "RightRing_Right",
+  "RightRing_Bottom",
+  "RightRing_Left",
+  "RightRing_Center",
+  "LeftDial",
+  "RightDial"
+ ]
+}

@@ -1,0 +1,34 @@
+name: Device report
+description: Tell us how the app works with your tablet or pen display
+labels: [device-report]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Model and model number
+      placeholder: e.g. Intuos Pro L (PTH-860), Cintiq 16 (DTK-1660)
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: "App 0.1.0 · Wacom driver · macOS"
+    validations:
+      required: true
+  - type: checkboxes
+    id: works
+    attributes:
+      label: What works?
+      options:
+        - label: The correct 3D model is shown
+        - label: ExpressKey / ring / dial labels match the physical keys
+        - label: Pressure curve changes what apps receive
+        - label: Stabilizer works
+        - label: Mapping (display / window / region) works
+        - label: Radial menu works
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything wrong or missing? Screenshots help.
